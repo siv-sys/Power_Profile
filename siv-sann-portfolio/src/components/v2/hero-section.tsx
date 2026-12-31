@@ -208,6 +208,7 @@ export function HeroSection() {
                       src={photo}
                       alt={`Portrait of ${profile.name}`}
                       sizes="160px"
+                      quality={90}
                       priority
                       className="w-full h-full object-cover"
                     />

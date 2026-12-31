@@ -14,9 +14,9 @@ export function Hero({ onOpenChat }: { onOpenChat: () => void }) {
     <section id="top" className="grid items-center gap-x-8 gap-y-12 pt-10 pb-20 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.08fr_1fr] lg:pt-4">
       <div>
         <div className="flex flex-wrap items-center gap-4">
-          <Build className="w-fit" tone="purple" radius={48}>
-            <div data-tone="purple" className="neon-border size-24 rounded-full p-1 shadow-[0_0_36px_-8px_var(--tone)]">
-              <Image src={photo} alt={`Portrait of ${profile.name}`} sizes="96px" priority className="size-full rounded-full object-cover" />
+          <Build className="w-fit" tone="purple" radius={72}>
+            <div data-tone="purple" className="neon-border size-28 rounded-full sm:size-36 p-1 shadow-[0_0_36px_-8px_var(--tone)]">
+              <Image src={photo} alt={`Portrait of ${profile.name}`} sizes="144px" quality={90} priority className="size-full rounded-full object-cover" />
             </div>
           </Build>
           {profile.available && (
