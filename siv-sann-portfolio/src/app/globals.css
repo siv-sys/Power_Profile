@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./v2.css";
+
+:root {
+  color-scheme: dark;
+  --background: #060913;
+  --foreground: #eef3ff;
+  --card: #0d1326;
+  --popover: #0b1022;
+  --muted: #131b33;
+  --muted-foreground: #a3b0d0;
+  --primary: #22d3ee;
+  --primary-foreground: #04121a;
+  --border: rgb(148 170 230 / 0.16);
+  --input: rgb(148 170 230 / 0.26);
+  --ring: #67e8f9;
+  --heading-font: "Space Grotesk Variable", "Geist Variable", system-ui, sans-serif;
+
+  /* One colour per layer of the stack, used the same way everywhere. */
+  --tone-purple: #b57bff;
+  --tone-cyan: #22d3ee;
+  --tone-blue: #5b8cff;
+  --tone-teal: #2dd4bf;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-tone: var(--tone);
+  --font-sans: "Geist Variable", "Noto Sans Khmer Variable", system-ui, sans-serif;
+  --font-display: var(--heading-font);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  ::selection { background: rgb(34 211 238 / 0.3); }
+}
+
+@layer components {
+  [data-tone="purple"] { --tone: var(--tone-purple); --tone-2: var(--tone-blue); }
+  [data-tone="cyan"] { --tone: var(--tone-cyan); --tone-2: var(--tone-purple); }
+  [data-tone="blue"] { --tone: var(--tone-blue); --tone-2: var(--tone-cyan); }
+  [data-tone="teal"] { --tone: var(--tone-teal); --tone-2: var(--tone-blue); }
+}
+
+@utility glass {
+  background: linear-gradient(160deg, rgb(120 150 255 / 0.09), rgb(120 150 255 / 0.03));
+  backdrop-filter: blur(12px);
+}
+
+/* A 1px gradient edge that follows the element's own radius. */
+@utility neon-border {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--tone, var(--tone-cyan)), rgb(148 170 230 / 0.16) 38%, rgb(148 170 230 / 0.16) 62%, var(--tone-2, var(--tone-purple)));
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+}
+
+@utility glow-hover {
+  transition: box-shadow 0.3s;
+  &:hover, &:focus-within { box-shadow: 0 18px 60px -18px color-mix(in oklab, var(--tone, var(--tone-cyan)) 55%, transparent); }
+}
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@keyframes pulse-down {
+  0%, 10% { transform: translateY(-100%); opacity: 0; }
+  30%, 70% { opacity: 1; }
+  90%, 100% { transform: translateY(260%); opacity: 0; }
+}
+@keyframes intro-drop {
+  from { transform: translateY(-60vh); opacity: 0; }
+  to { transform: translateY(var(--rest)); opacity: 1; }
+}
+@keyframes intro-open {
+  from { transform: translateY(var(--rest)) scale(1); opacity: 1; }
+  to { transform: translateY(var(--out)) scale(2.6); opacity: 0; }
+}
+@keyframes intro-clear { to { opacity: 0; visibility: hidden; } }
+
+.intro { animation: intro-clear 0.45s ease-out 1.05s forwards; }
+.intro-layer {
+  animation:
+    intro-drop 0.55s cubic-bezier(0.2, 1.25, 0.4, 1) both,
+    intro-open 0.5s cubic-bezier(0.6, 0, 0.9, 0.5) forwards;
+}
+
+/* Elements wait hidden, get traced, then keep only their own look. See lib/builder.ts. */
+.build[data-build="wait"] > .build-body { opacity: 0; }
+.build-outline { opacity: 0; transition: opacity 0.5s; }
+.build[data-build="run"] > .build-outline { opacity: 1; transition: none; }
+.build-ghost { fill: currentColor; fill-opacity: 0.05; stroke: currentColor; stroke-opacity: 0.35; stroke-dasharray: 3 6; }
+.build-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 1 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px currentColor); }
+
+.part { transition: opacity 0.4s, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--i, 0) * 70ms + 200ms); }
+.grow { transform-origin: left; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--i, 0) * 110ms + 250ms); }
+.build[data-build="wait"] .part { opacity: 0; transform: translateY(14px); transition: none; }
+.build[data-build="wait"] .grow { transform: scaleX(0); transition: none; }
+
+@media print {
+  .intro { display: none; }
+  .build > .build-body, .build .part { opacity: 1 !important; transform: none !important; }
+}
+
+/* The arrow cursor stands in for the pointer, except where people type. */
+.custom-cursor, .custom-cursor *:not(input, textarea) { cursor: none !important; }
+
+@keyframes caret { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .intro, .build-outline { display: none; }
+  .build > .build-body, .build .part { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}

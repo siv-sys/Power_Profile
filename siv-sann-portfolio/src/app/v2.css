@@ -1,0 +1,318 @@
+/*
+ * Version 2 of the site (/v2). Names shared with version 1 are swapped here;
+ * everything in @theme below is used by version 2 only.
+ */
+:root:has([data-version="v2"]) {
+  --background: #0E0B0B;
+  --foreground: #F5F0EE;
+  --primary: #D6241B;
+  --primary-foreground: #FFFFFF;
+  --border: #3D3230;
+  --ring: #FF3B2F;
+  /* The outlines use the colours of the drifting cursors. */
+  --tone-purple: #FF3B2F;
+  --tone-cyan: #F59E0B;
+  --tone-blue: #3B82F6;
+  --tone-teal: #22C55E;
+  --heading-font: "Bebas Neue", "Noto Sans Khmer Variable", sans-serif;
+}
+
+@theme {
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #930005;
+  --color-on-primary-container: #FFDAD5;
+  --color-accent: #FF3B2F;
+  --color-secondary: #FFB4A9;
+  --color-on-secondary: #680203;
+  --color-secondary-container: #362220;
+  --color-on-secondary-container: #FFDAD5;
+  --color-on-background: #F5F0EE;
+  --color-surface: #0E0B0B;
+  --color-surface-dim: #090707;
+  --color-surface-bright: #2A2221;
+  --color-surface-container-lowest: #090707;
+  --color-surface-container-low: #171212;
+  --color-surface-container: #1F1918;
+  --color-surface-container-high: #2A2221;
+  --color-surface-container-highest: #362C2B;
+  --color-on-surface: #F5F0EE;
+  --color-surface-variant: #3D3230;
+  --color-on-surface-variant: #B8ACA9;
+  --color-outline: #8C7D7A;
+  --color-outline-variant: #3D3230;
+  --color-inverse-surface: #F5F0EE;
+  --color-inverse-on-surface: #171212;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-cursor-red: #FF3B2F;
+  --color-cursor-amber: #F59E0B;
+  --color-cursor-green: #22C55E;
+  --color-cursor-blue: #3B82F6;
+  --color-cursor-purple: #A855F7;
+  --color-cursor-pink: #EC4899;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  --font-headline: "Bebas Neue", "Noto Sans Khmer Variable", sans-serif;
+  --font-body: "Montserrat Variable", "Noto Sans Khmer Variable", sans-serif;
+  --font-label: "JetBrains Mono Variable", "Noto Sans Khmer Variable", monospace;
+
+  --text-display-xl: 96px;
+  --text-display-xl--line-height: 0.92;
+  --text-display-xl--letter-spacing: 1px;
+  --text-display-xl--font-weight: 400;
+
+  --text-display-xl-mobile: 56px;
+  --text-display-xl-mobile--line-height: 0.95;
+  --text-display-xl-mobile--letter-spacing: 0.5px;
+  --text-display-xl-mobile--font-weight: 400;
+
+  --text-display-lg: 72px;
+  --text-display-lg--line-height: 0.95;
+  --text-display-lg--letter-spacing: 0.5px;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: 48px;
+  --text-display-lg-mobile--line-height: 0.98;
+  --text-display-lg-mobile--letter-spacing: 0.25px;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-headline-lg: 44px;
+  --text-headline-lg--line-height: 1.05;
+  --text-headline-lg--letter-spacing: 0.5px;
+  --text-headline-lg--font-weight: 400;
+
+  --text-headline-lg-mobile: 32px;
+  --text-headline-lg-mobile--line-height: 1.1;
+  --text-headline-lg-mobile--letter-spacing: 0.25px;
+  --text-headline-lg-mobile--font-weight: 400;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 1.25;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 1.35;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.55;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 1.55;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 1.2;
+  --text-label-lg--letter-spacing: 0.25px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 1.2;
+  --text-label-md--letter-spacing: 0.5px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 1.2;
+  --text-label-sm--letter-spacing: 0.75px;
+  --text-label-sm--font-weight: 500;
+
+  --ease-cursor-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+
+}
+
+/* Hero radial crimson glow */
+.hero-glow {
+  background: radial-gradient(
+    ellipse 65% 55% at 50% 34%,
+    rgba(255, 59, 47, 0.32) 0%,
+    rgba(214, 36, 27, 0.14) 42%,
+    rgba(14, 11, 11, 0) 75%
+  );
+}
+
+/* Outlined display letters for "IO" in PORTFOLIO */
+.display-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 240, 238, 0.35);
+}
+
+/* Gradient fade on "PORTFOL" */
+.display-fade {
+  background: linear-gradient(
+    180deg,
+    #F5F0EE 10%,
+    #FF3B2F 68%,
+    rgba(255, 59, 47, 0.18) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Perspective 3D grid floor */
+.perspective-grid-wrap {
+  perspective: 420px;
+  overflow: hidden;
+}
+
+.perspective-grid {
+  position: absolute;
+  inset: -40% -20% 0 -20%;
+  background-image:
+    linear-gradient(to right, rgba(255, 59, 47, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 59, 47, 0.18) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: rotateX(62deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+/* Infinite tech marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Inspector wireframe corner ticks */
+.inspector-box {
+  position: relative;
+}
+
+.inspector-box::before,
+.inspector-box::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid #FF3B2F;
+  background: #0E0B0B;
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity 200ms ease-out;
+  z-index: 2;
+}
+
+.inspector-box::before {
+  top: -3px;
+  left: -3px;
+}
+
+.inspector-box::after {
+  bottom: -3px;
+  right: -3px;
+}
+
+.inspector-box.is-targeted {
+  border-color: rgba(255, 59, 47, 0.65);
+}
+
+.inspector-box.is-targeted::before,
+.inspector-box.is-targeted::after {
+  opacity: 1;
+}
+
+/* Floating multiplayer cursors */
+.collab-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 250ms ease-out;
+}
+
+/* Interactive custom pointer ring */
+.pointer-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  will-change: transform, opacity;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .collab-cursor,
+  .pointer-reticle {
+    transition: none;
+  }
+}
+
+/* Opening animation. The overlay itself clears with .intro in globals.css. */
+@keyframes ring-in {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes ring-open {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(9); opacity: 0; }
+}
+@keyframes initials-in {
+  from { transform: translateY(10px); opacity: 0; }
+}
+@keyframes initials-out {
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+.intro-ring {
+  box-shadow: 0 0 48px -8px rgba(255, 59, 47, 0.55);
+  animation:
+    ring-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    ring-open 0.55s cubic-bezier(0.6, 0, 0.9, 0.5) forwards;
+}
+
+.intro-initials {
+  animation:
+    initials-in 0.3s ease-out 0.4s backwards,
+    initials-out 0.3s ease-in 0.95s forwards;
+}
